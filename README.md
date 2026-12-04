@@ -2,7 +2,7 @@
 
 **Player Retention · Monetization · Product Experimentation · Player Intelligence**
 
-**Status:** In development — project initialization and data feasibility assessment.
+**Status:** In development — Phase 00: Project Initialization. Business understanding is drafted; formal data feasibility assessment is planned.
 
 ## Overview
 
@@ -57,20 +57,15 @@ SQL, Google BigQuery, Python, Power BI or Looker Studio, Git and GitHub. Postgre
 
 ## Roadmap
 
-- [x] Define project scope and initial repository
-- [ ] Confirm data feasibility and usage permissions
-- [ ] Complete business and data understanding
-- [ ] Prepare data environment and quality checks
-- [ ] Implement analytics modules
-- [ ] Evaluate results and limitations
-- [ ] Build business intelligence dashboards
-- [ ] Document recommendations and reproducibility
+See [ROADMAP.md](ROADMAP.md) for the full eleven-phase development plan, deliverables and decision gates.
+
+Current phase: [Phase 00 — Project Initialization](docs/project_initialization.md). The initial repository and governance documentation are in place; local environment setup, branch protection, technology verification and the final licensing decision are pending.
 
 ## Collaboration and permissions
 
 Interested in contributing? Please read [CONTRIBUTING.md](CONTRIBUTING.md) and contact the maintainer at [gedemoena29@gmail.com](mailto:gedemoena29@gmail.com) before undertaking changes intended for this project or requesting collaborator access. Contributions are subject to maintainer approval and review.
 
-Public visibility does not grant unrestricted permission to reuse, modify, redistribute or commercialize the project beyond rights already granted by applicable law and GitHub's terms. No open-source license has been selected. See [PERMISSIONS.md](PERMISSIONS.md) for the request procedure. Third-party data remains subject to its own terms.
+Public visibility does not grant unrestricted permission to reuse, modify, redistribute or commercialize the project beyond rights already granted by applicable law and GitHub's terms. No open-source license has been selected. See [CONTRIBUTING.md — Permission and onboarding](CONTRIBUTING.md#permission-and-onboarding) for the request procedure. Third-party data remains subject to its own terms.
 
 ## Data ethics
 
