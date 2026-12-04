@@ -11,7 +11,7 @@ This roadmap defines the development sequence, deliverables and completion crite
 
 | Phase | Focus | Deliverables / completion criteria | Status |
 | --- | --- | --- | --- |
-| 00 | Project Initialization | Repository, documentation, collaboration controls, local environment and licensing decision | In progress |
+| 00 | Project Initialization | Repository, documentation, collaboration controls, Kaggle development environment and licensing decision | In progress |
 | 01 | Business Understanding | Approved project charter, stakeholder questions, business objectives and KPI definitions | Draft started |
 | 02 | Data Feasibility Assessment | Source register, access and usage terms, coverage, schema feasibility and a go/no-go decision for each module | Planned |
 | 03 | Data Understanding | Schema exploration, event inventory, data dictionary, profiling and limitations | Planned |
@@ -19,7 +19,7 @@ This roadmap defines the development sequence, deliverables and completion crite
 | 05 | Data Preparation | Validated analytical tables, cleaning rules, metric definitions and relevant features | Planned |
 | 06 | Data Analytics & Modeling | Four module analyses or clearly labeled alternatives where data is unavailable | Planned |
 | 07 | Evaluation | Metric and model validation, statistical uncertainty, limitations and reproducibility checks | Planned |
-| 08 | Business Intelligence | Reviewed aggregate dashboards and documented KPI calculations | Planned |
+| 08 | Business Intelligence | Reviewed aggregate dashboards (Power BI preferred) and documented KPI calculations | Planned |
 | 09 | Business Recommendations | Evidence-based actions, prioritization and success measurement plan | Planned |
 | 10 | Final Documentation & Publication | Reproducible instructions, executive summary, portfolio review and publication-safe artifacts | Planned |
 
@@ -36,7 +36,7 @@ All four modules belong to the same game case study, not four unrelated portfoli
 
 ## Decision gates
 
-- **After Phase 00:** verify the local environment, repository settings and remaining initialization decisions.
+- **After Phase 00:** verify the Kaggle environment, repository settings and remaining initialization decisions.
 - **After Phase 02:** confirm that each source is authorized and each module is feasible. Flood-It! remains a candidate, not a finalized data source. Missing data must lead to a documented scope revision or explicitly labeled alternative, not invented findings.
 - **After Phase 05:** validate grain, completeness, joins, metric denominators and observation windows before analytical use.
 - **After Phase 07:** review uncertainty, leakage risks where relevant, data quality and the distinction between association and causation.

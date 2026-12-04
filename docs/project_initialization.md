@@ -21,44 +21,52 @@ Establish a reproducible, secure and well-documented development foundation befo
 | Data governance documentation | Complete (initial draft) | [Data Governance](data_governance.md); source permissions still need assessment |
 | Initial project charter | Complete (initial draft) | [Project Charter](project_charter.md); refine in Phase 01 |
 | Branch protection | Pending | main was reported unprotected at baseline; maintainer must configure and verify |
-| Local development environment | Pending | Clone locally and verify Git/VS Code |
-| Python environment | Pending | Create virtual environment and verify interpreter |
+| Kaggle workspace | Pending | Create a private project notebook and verify access |
+| Python runtime | Pending | Run a smoke test in Kaggle and record runtime and package versions |
 | Technology configuration | Pending | Validate required tools and authentication; choose dependencies after feasibility assessment |
 | Final code licensing decision | Pending | No general open-source license selected; maintain existing permission procedure |
 
 Seven of twelve initialization checklist items have initial evidence of completion. Drafts and written policies are not proof of completed data analysis, legal clearance or enforced access controls.
 
-## Local setup instructions (Windows / PowerShell)
+## Kaggle-first development setup
 
-These commands are proposed for the maintainer's local machine, not commands already executed there.
+The maintainer selected Kaggle Notebooks as the primary Python execution environment. Microsoft Power BI is the preferred candidate for BI. Local Python, VS Code and a virtual environment are optional.
 
-```powershell
-git --version
-python --version
-git clone https://github.com/GedeMoenaa/End-to-End-Mobile-Game-Analytics.git
-cd End-to-End-Mobile-Game-Analytics
-git status
-code .
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python --version
-python -m pip --version
+1. Sign in to [Kaggle](https://www.kaggle.com/code) and create a private notebook, e.g. `00_environment_setup`.
+2. Select a CPU runtime for the initial check; enable GPU only if a later workload requires it.
+3. Run the following Python smoke test and record the results (no data or credentials required).
+
+```python
+import sys
+import pandas as pd
+import numpy as np
+
+print("Python:", sys.version)
+print("pandas:", pd.__version__)
+print("NumPy:", np.__version__)
+print("Environment check:", pd.DataFrame({"value": [1, 2, 3]})["value"].sum() == 6)
 ```
 
-If the repository has already been cloned, open the existing folder and use `git pull --ff-only` instead of cloning again. If PowerShell blocks activation, use the virtual environment's Python executable directly or select it in VS Code; do not weaken system security settings unnecessarily. Add a dependency manifest only when actual dependencies are known and validated.
+4. Store a sanitized notebook version in GitHub after checking outputs, metadata and any embedded secrets. GitHub is the version-controlled source of project documentation and code; Kaggle is the execution workspace.
+5. Confirm authorized BigQuery access and applicable data terms during feasibility assessment. The initial preferred workflow is SQL in BigQuery and import of approved, minimal analytical extracts into private Kaggle notebooks. Direct connections are optional and require separate authentication and quota verification. Never place credentials in notebook cells, outputs or datasets; use a supported secret mechanism if necessary.
+6. Record package versions and add a dependency manifest once dependencies are established.
+
+Do not upload raw player data to public Kaggle datasets. Keep notebooks and associated data private until publication rights, privacy and outputs have been reviewed.
 
 ## Technology decisions
 
 | Component | Proposed tool | Verification |
 | --- | --- | --- |
-| Version control | Git / GitHub | Local Git and clean working tree |
-| IDE | VS Code | Repository folder and interpreter open correctly |
-| Analytics | Python / SQL | Working interpreter and test query after approved access |
+| Version control | GitHub | Reviewed notebook, SQL and documentation commits |
+| Development workspace | Kaggle Notebooks | Private workspace and successful runtime smoke test |
+| Analytics | Python / SQL | Working packages and test query after approved access |
 | Warehouse | Google BigQuery | Authorized project/dataset access and query cost controls |
-| BI | Power BI or Looker Studio | Choose after data availability and reporting requirements |
+| BI | Microsoft Power BI Desktop (preferred, provisional) | Confirm availability; test import of a non-sensitive aggregate table |
 | Additional relational storage | PostgreSQL, if needed | Not required until a separate storage need is established |
 
-No cloud billing, credentials, database access or local installations have been configured by this document.
+Power BI workflow: export reviewed aggregate tables from the analytical layer, import into Power BI Desktop, define relationships and DAX measures as needed, and validate totals against SQL/Python. Publish only reviewed, permitted aggregate artifacts; keep PBIX files containing embedded data private. Direct BigQuery integration is optional and subject to later feasibility checks.
+
+No Kaggle account, notebook, runtime, cloud billing, credentials, database access or Power BI installation has been configured by this document.
 
 ## Collaboration and repository safety
 
@@ -68,7 +76,7 @@ The maintainer should configure branch protection or a ruleset for main, require
 
 ## Phase exit criteria
 
-- Verify local clone, Git status, VS Code and Python environment.
+- Verify a private Kaggle workspace, Python runtime and sanitized notebook versioning in GitHub.
 - Confirm the necessary tool configuration without exposing credentials.
 - Configure and verify branch rules appropriate to the actual collaborator workflow.
 - Record the maintainer's licensing decision separately from third-party data rights.
@@ -79,4 +87,4 @@ The maintainer should configure branch protection or a ruleset for main, require
 - [Initial README commit](https://github.com/GedeMoenaa/End-to-End-Mobile-Game-Analytics/commit/733cae55c49c3036e1e771bc9fd6fed78f4bbea7)
 - [Repository scaffolding and collaboration governance](https://github.com/GedeMoenaa/End-to-End-Mobile-Game-Analytics/commit/8a72a1542d54e3f86d6e724c445b1a7)
 
-Update this document when local setup and repository controls have been verified. See the [full roadmap](../ROADMAP.md) for subsequent phases.
+Update this document when Kaggle setup and repository controls have been verified. See the [full roadmap](../ROADMAP.md) for subsequent phases.

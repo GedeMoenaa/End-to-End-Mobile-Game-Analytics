@@ -39,7 +39,15 @@ See [data sources](docs/data_sources.md) and [data governance](docs/data_governa
 
 ## Proposed technology stack
 
-SQL, Google BigQuery, Python, Power BI or Looker Studio, Git and GitHub. PostgreSQL may be used if a separate relational storage requirement emerges. Dependencies and environment instructions will be added as implementation progresses.
+| Layer | Technology | Status |
+| --- | --- | --- |
+| Candidate data warehouse | Google BigQuery / SQL | Data feasibility and access pending |
+| Python development and analysis | Kaggle Notebooks | Selected primary execution environment; setup pending |
+| Business intelligence | Microsoft Power BI Desktop | Preferred candidate; final confirmation and setup pending |
+| Documentation and version control | GitHub | Repository initialized |
+| Additional relational storage | PostgreSQL | Optional, only if justified |
+
+Proposed workflow: BigQuery SQL → authorized analytical extracts → Kaggle Python notebooks → validated aggregate outputs → Power BI dashboard (if confirmed). Version SQL, sanitized notebook code, documentation and publication-safe artifacts in GitHub. Local Python, VS Code and a virtual environment are optional, not prerequisites. Keep Kaggle notebooks private during development and review their inputs, outputs and metadata before publication.
 
 ## Repository structure
 
@@ -59,7 +67,7 @@ SQL, Google BigQuery, Python, Power BI or Looker Studio, Git and GitHub. Postgre
 
 See [ROADMAP.md](ROADMAP.md) for the full eleven-phase development plan, deliverables and decision gates.
 
-Current phase: [Phase 00 — Project Initialization](docs/project_initialization.md). The initial repository and governance documentation are in place; local environment setup, branch protection, technology verification and the final licensing decision are pending.
+Current phase: [Phase 00 — Project Initialization](docs/project_initialization.md). The initial repository and governance documentation are in place; Kaggle workspace and runtime verification, branch protection, technology verification and the final licensing decision are pending.
 
 ## Collaboration and permissions
 
