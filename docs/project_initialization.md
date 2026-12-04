@@ -23,12 +23,12 @@ See [Project Tracker](../PROJECT_TRACKER.md) for actionable tasks and issue refe
 | Data governance documentation | Complete (initial draft) | [Data Governance](data_governance.md); source permissions still need assessment |
 | Initial project charter | Complete (initial draft) | [Project Charter](project_charter.md); refine in Phase 01 |
 | Branch protection | Pending | main was reported unprotected at baseline; maintainer must configure and verify |
-| Kaggle workspace | In progress | [Setup notebook](../notebooks/00_environment_setup.ipynb) prepared in GitHub; import into private Kaggle workspace and verify access |
-| Python runtime | Pending | Run the prepared notebook in Kaggle and record actual runtime and package versions |
+| Kaggle workspace | In progress | [Setup notebook](../notebooks/00_environment_setup.ipynb) prepared in GitHub; Kaggle draft execution observed; confirm private visibility and save a notebook version |
+| Python runtime | Complete (smoke test) | Maintainer-provided screenshot shows Python 3.13.18, pandas 2.3.3, NumPy 2.1.3 and passing assertions |
 | Technology configuration | Pending | Validate required tools and authentication; choose dependencies after feasibility assessment |
 | Final code licensing decision | Pending | No general open-source license selected; maintain existing permission procedure |
 
-Seven of twelve initialization checklist items have initial evidence of completion. Drafts and written policies are not proof of completed data analysis, legal clearance or enforced access controls.
+Eight of twelve initialization checklist items have initial evidence of completion. Drafts and written policies are not proof of completed data analysis, legal clearance or enforced access controls.
 
 ## Kaggle-first development setup
 
@@ -55,6 +55,22 @@ print("Environment check:", pd.DataFrame({"value": [1, 2, 3]})["value"].sum() ==
 
 Do not upload raw player data to public Kaggle datasets. Keep notebooks and associated data private until publication rights, privacy and outputs have been reviewed.
 
+## Observed Kaggle runtime verification — 2026-12-04
+
+Evidence: maintainer-provided screenshot of a running Kaggle draft session showing successful execution of both environment-check cells. The screenshot was reviewed; the notebook was not independently executed by the assistant. No dataset was attached.
+
+| Check | Observed result |
+| --- | --- |
+| Python version | 3.13.18 |
+| pandas version | 2.3.3 |
+| NumPy version | 2.1.3 |
+| DataFrame row count | 3 — passed |
+| pandas sum | 6 — passed |
+| NumPy mean | 2.0 — passed |
+| Final output | Environment verification successful. |
+
+The basic runtime smoke test passed. These are observed versions, not pinned project dependencies. The screenshot shows a saved draft and zero saved versions; notebook visibility, accelerator configuration, and the exported executed notebook have not been verified. Save a private notebook version and review any export before publishing. No BigQuery connection, data access, Power BI configuration, or production-data validation is established by this test.
+
 ## Technology decisions
 
 | Component | Proposed tool | Verification |
@@ -68,7 +84,7 @@ Do not upload raw player data to public Kaggle datasets. Keep notebooks and asso
 
 Power BI workflow: export reviewed aggregate tables from the analytical layer, import into Power BI Desktop, define relationships and DAX measures as needed, and validate totals against SQL/Python. Publish only reviewed, permitted aggregate artifacts; keep PBIX files containing embedded data private. Direct BigQuery integration is optional and subject to later feasibility checks.
 
-A notebook scaffold is available in GitHub. No Kaggle account, live Kaggle notebook, runtime, cloud billing, credentials, database access or Power BI installation has been configured or verified by this document.
+A notebook scaffold is available in GitHub, and a successful Kaggle draft runtime check was observed. Private visibility and versioning remain pending. Cloud billing, credentials, database access and Power BI installation have not been verified.
 
 ## Collaboration and repository safety
 
