@@ -23,8 +23,8 @@ See [Project Tracker](../PROJECT_TRACKER.md) for actionable tasks and issue refe
 | Data governance documentation | Complete (initial draft) | [Data Governance](data_governance.md); source permissions still need assessment |
 | Initial project charter | Complete (initial draft) | [Project Charter](project_charter.md); refine in Phase 01 |
 | Branch protection | Pending | main was reported unprotected at baseline; maintainer must configure and verify |
-| Kaggle workspace | Pending | Create a private project notebook and verify access |
-| Python runtime | Pending | Run a smoke test in Kaggle and record runtime and package versions |
+| Kaggle workspace | In progress | [Setup notebook](../notebooks/00_environment_setup.ipynb) prepared in GitHub; import into private Kaggle workspace and verify access |
+| Python runtime | Pending | Run the prepared notebook in Kaggle and record actual runtime and package versions |
 | Technology configuration | Pending | Validate required tools and authentication; choose dependencies after feasibility assessment |
 | Final code licensing decision | Pending | No general open-source license selected; maintain existing permission procedure |
 
@@ -34,7 +34,7 @@ Seven of twelve initialization checklist items have initial evidence of completi
 
 The maintainer selected Kaggle Notebooks as the primary Python execution environment. Microsoft Power BI is the preferred candidate for BI. Local Python, VS Code and a virtual environment are optional.
 
-1. Sign in to [Kaggle](https://www.kaggle.com/code) and create a private notebook, e.g. `00_environment_setup`.
+1. Download [00_environment_setup.ipynb](../notebooks/00_environment_setup.ipynb) from GitHub. Sign in to [Kaggle](https://www.kaggle.com/code), import the notebook or copy its cells into a new notebook named `00_environment_setup`, and keep visibility private.
 2. Select a CPU runtime for the initial check; enable GPU only if a later workload requires it.
 3. Run the following Python smoke test and record the results (no data or credentials required).
 
@@ -68,7 +68,7 @@ Do not upload raw player data to public Kaggle datasets. Keep notebooks and asso
 
 Power BI workflow: export reviewed aggregate tables from the analytical layer, import into Power BI Desktop, define relationships and DAX measures as needed, and validate totals against SQL/Python. Publish only reviewed, permitted aggregate artifacts; keep PBIX files containing embedded data private. Direct BigQuery integration is optional and subject to later feasibility checks.
 
-No Kaggle account, notebook, runtime, cloud billing, credentials, database access or Power BI installation has been configured by this document.
+A notebook scaffold is available in GitHub. No Kaggle account, live Kaggle notebook, runtime, cloud billing, credentials, database access or Power BI installation has been configured or verified by this document.
 
 ## Collaboration and repository safety
 

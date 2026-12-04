@@ -9,3 +9,7 @@ Four modules within a single-game case study. Kaggle Notebooks is the primary Py
 - Keep credentials outside notebook code, outputs and Git history.
 
 See [Project Initialization](../docs/project_initialization.md). The Kaggle workspace has not yet been configured or verified.
+
+## Phase 00 — Setup
+
+[00_environment_setup.ipynb](00_environment_setup.ipynb) checks Python, pandas and NumPy using synthetic test values. Import into a private Kaggle CPU notebook and run all cells. Actual runtime verification is pending.
