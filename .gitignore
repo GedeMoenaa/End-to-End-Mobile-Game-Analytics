@@ -1,0 +1,36 @@
+# Local data and exports
+data/raw/
+data/interim/
+data/processed/
+data/external/
+*.parquet
+*.csv
+*.xlsx
+*.pbix
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+secrets/
+credentials*.json
+service-account*.json
+*service_account*.json
+*.pem
+*.key
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+models/
+*.pkl
+*.joblib
+*.keras
+*.h5
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
