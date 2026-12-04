@@ -44,6 +44,8 @@ All four modules belong to the same game case study, not four unrelated portfoli
 
 ## Progress management
 
+Track individual work items in [PROJECT_TRACKER.md](PROJECT_TRACKER.md) and link GitHub Issues for detailed acceptance criteria. The tracker is the operational checklist; this roadmap retains phase-level planning and decision gates.
+
 Update the phase status and link completed artifacts when evidence is available. Statuses are Planned, Draft started, In progress, Blocked, or Complete. Documentation drafts do not count as completed analysis. No delivery dates or business improvement targets are assumed at this stage.
 
 For the current phase checklist and verification steps, see [Project Initialization](docs/project_initialization.md). See also [Project Charter](docs/project_charter.md) and [Data Governance](docs/data_governance.md).

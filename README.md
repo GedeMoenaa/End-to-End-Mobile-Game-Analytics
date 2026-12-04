@@ -69,6 +69,10 @@ See [ROADMAP.md](ROADMAP.md) for the full eleven-phase development plan, deliver
 
 Current phase: [Phase 00 — Project Initialization](docs/project_initialization.md). The initial repository and governance documentation are in place; Kaggle workspace and runtime verification, branch protection, technology verification and the final licensing decision are pending.
 
+## Project management
+
+Use [PROJECT_TRACKER.md](PROJECT_TRACKER.md) to track actionable tasks, status, priorities and completion evidence, and [GitHub Issues](https://github.com/GedeMoenaa/End-to-End-Mobile-Game-Analytics/issues) for detailed task discussion. Management is repository-native; no separate GitHub Projects board is required.
+
 ## Collaboration and permissions
 
 Interested in contributing? Please read [CONTRIBUTING.md](CONTRIBUTING.md) and contact the maintainer at [gedemoena29@gmail.com](mailto:gedemoena29@gmail.com) before undertaking changes intended for this project or requesting collaborator access. Contributions are subject to maintainer approval and review.

@@ -9,6 +9,8 @@
 
 Establish a reproducible, secure and well-documented development foundation before business analysis and dataset implementation. This phase is part of the [Project Roadmap](../ROADMAP.md), not a substitute for it.
 
+See [Project Tracker](../PROJECT_TRACKER.md) for actionable tasks and issue references. Repository-native management does not require a separate GitHub Projects board.
+
 ## Initialization checklist
 
 | Item | Status | Evidence or next action |
